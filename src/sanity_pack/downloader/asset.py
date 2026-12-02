@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from io import BytesIO
@@ -11,6 +12,11 @@ from sanity_pack.config.models import Config, ServerRegion
 from sanity_pack.cache.manager import get_cache_manager
 from sanity_pack.utils.logger import log
 from .client import ArknightsSession, VERSION_URLS, ASSET_BASE_URLS
+
+# CN asset names may end with a 6-hex hash before the extension, e.g. name.ab7fb3.ab.
+# The hash is part of the CDN filename and is removed only when saving the extracted file.
+_CN_ASSET_HASH = re.compile(r"\.[0-9a-fA-F]{6}(?=\.(?:ab|bin|mp4|dat)$)")
+_ASSET_EXTENSIONS = (".ab", ".bin", ".mp4")
 
 
 class ArknightsAssets:
@@ -48,12 +54,18 @@ class ArknightsAssets:
         return data.get("abInfos", [])
 
     def _transform_asset_path(self, path: str) -> str:
-        return (
-            path.replace(".ab", "").replace(".bin", "").replace(".mp4", "")
-            .replace("/", "_")
-            .replace("#", "__")
-            + ".dat"
-        )
+        for ext in _ASSET_EXTENSIONS:
+            if path.endswith(ext):
+                path = path[: -len(ext)]
+                break
+        path = path.replace("/", "_").replace("#", "__")
+        return path + ".dat"
+
+    def _save_asset_path(self, path: str) -> str:
+        """Local extraction path. CN hashes stay on the CDN name and are dropped here."""
+        if self._region == ServerRegion.CN:
+            path = _CN_ASSET_HASH.sub("", path)
+        return path
 
     def _download_one(self, session: ArknightsSession, resource: str, asset_path: str, asset_hash: str, base_out_dir: Path) -> Optional[int]:
         """Download one asset, extract, update cache. Returns bytes written or None if skipped/failed."""
@@ -62,7 +74,7 @@ class ArknightsAssets:
                 return None
 
             asset_cache = self._cache_mgr.get_assets()
-            if not asset_cache.is_hash_changed(self._region, asset_path, asset_hash):
+            if not asset_cache.is_hash_changed(self._region, self._save_asset_path(asset_path), asset_hash):
                 return None
 
             transformed = self._transform_asset_path(asset_path)
@@ -88,7 +100,7 @@ class ArknightsAssets:
                 with ZipFile(BytesIO(blob)) as zf:
                     # Force the zip entry name to original asset path for extraction layout
                     for info in zf.infolist():
-                        info.filename = asset_path
+                        info.filename = self._save_asset_path(asset_path)
                         # Ensure parent folder exists
                         dest_path = base_out_dir / info.filename
                         dest_path.parent.mkdir(parents=True, exist_ok=True)
@@ -101,7 +113,7 @@ class ArknightsAssets:
                 return None
 
             # Update asset cache
-            asset_cache.set_hash(self._region, asset_path, asset_hash)
+            asset_cache.set_hash(self._region, self._save_asset_path(asset_path), asset_hash)
             return bytes_written
 
     def download(self) -> None:
