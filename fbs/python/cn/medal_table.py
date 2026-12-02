@@ -123,6 +123,15 @@ class enum__Torappu_ItemType(object):
     OPEN_SERVER_CREDIT = 97
 
 
+class enum__Torappu_MedalGroupType(object):
+    NONE = 0
+    ALL = 1
+    PERIOD_GROUP = 2
+    EPISODES_GROUP = 3
+    LONG_TERM_GROUP = 4
+    ACTIVITY_GROUP = 5
+
+
 class clz_Torappu_MedalExpireTime(object):
     __slots__ = ['_tab']
 
@@ -351,15 +360,29 @@ class clz_Torappu_MedalPerData(object):
         return None
 
     # clz_Torappu_MedalPerData
-    def SlotId(self):
+    def MedalSubType(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
+    # clz_Torappu_MedalPerData
+    def LinkId(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
+    # clz_Torappu_MedalPerData
+    def SlotId(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
     # clz_Torappu_MedalPerData
     def PreMedalIdList(self, j):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             a = self._tab.Vector(o)
             return self._tab.String(a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
@@ -367,33 +390,33 @@ class clz_Torappu_MedalPerData(object):
 
     # clz_Torappu_MedalPerData
     def PreMedalIdListLength(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             return self._tab.VectorLen(o)
         return 0
 
     # clz_Torappu_MedalPerData
     def PreMedalIdListIsNone(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         return o == 0
 
     # clz_Torappu_MedalPerData
     def Rarity(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
     # clz_Torappu_MedalPerData
     def Template(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
             return self._tab.String(o + self._tab.Pos)
         return None
 
     # clz_Torappu_MedalPerData
     def UnlockParam(self, j):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
             a = self._tab.Vector(o)
             return self._tab.String(a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
@@ -401,54 +424,54 @@ class clz_Torappu_MedalPerData(object):
 
     # clz_Torappu_MedalPerData
     def UnlockParamLength(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
             return self._tab.VectorLen(o)
         return 0
 
     # clz_Torappu_MedalPerData
     def UnlockParamIsNone(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         return o == 0
 
     # clz_Torappu_MedalPerData
     def GetMethod(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
-        if o != 0:
-            return self._tab.String(o + self._tab.Pos)
-        return None
-
-    # clz_Torappu_MedalPerData
-    def Description(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
-        if o != 0:
-            return self._tab.String(o + self._tab.Pos)
-        return None
-
-    # clz_Torappu_MedalPerData
-    def AdvancedMedal(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
             return self._tab.String(o + self._tab.Pos)
         return None
 
     # clz_Torappu_MedalPerData
-    def OriginMedal(self):
+    def Description(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
             return self._tab.String(o + self._tab.Pos)
         return None
 
     # clz_Torappu_MedalPerData
-    def DisplayTime(self):
+    def AdvancedMedal(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
+    # clz_Torappu_MedalPerData
+    def OriginMedal(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
+    # clz_Torappu_MedalPerData
+    def DisplayTime(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # clz_Torappu_MedalPerData
     def ExpireTimes(self, j):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
             x = self._tab.Vector(o)
             x += flatbuffers.number_types.UOffsetTFlags.py_type(j) * 4
@@ -460,19 +483,19 @@ class clz_Torappu_MedalPerData(object):
 
     # clz_Torappu_MedalPerData
     def ExpireTimesLength(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
             return self._tab.VectorLen(o)
         return 0
 
     # clz_Torappu_MedalPerData
     def ExpireTimesIsNone(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         return o == 0
 
     # clz_Torappu_MedalPerData
     def MedalRewardGroup(self, j):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
             x = self._tab.Vector(o)
             x += flatbuffers.number_types.UOffsetTFlags.py_type(j) * 4
@@ -484,25 +507,25 @@ class clz_Torappu_MedalPerData(object):
 
     # clz_Torappu_MedalPerData
     def MedalRewardGroupLength(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
             return self._tab.VectorLen(o)
         return 0
 
     # clz_Torappu_MedalPerData
     def MedalRewardGroupIsNone(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         return o == 0
 
     # clz_Torappu_MedalPerData
     def IsHidden(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
             return bool(self._tab.Get(flatbuffers.number_types.BoolFlags, o + self._tab.Pos))
         return False
 
 def clz_Torappu_MedalPerDataStart(builder):
-    builder.StartObject(16)
+    builder.StartObject(18)
 
 def clz_Torappu_MedalPerDataAddMedalId(builder, medalId):
     builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(medalId), 0)
@@ -513,58 +536,156 @@ def clz_Torappu_MedalPerDataAddMedalName(builder, medalName):
 def clz_Torappu_MedalPerDataAddMedalType(builder, medalType):
     builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(medalType), 0)
 
+def clz_Torappu_MedalPerDataAddMedalSubType(builder, medalSubType):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(medalSubType), 0)
+
+def clz_Torappu_MedalPerDataAddLinkId(builder, linkId):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(linkId), 0)
+
 def clz_Torappu_MedalPerDataAddSlotId(builder, slotId):
-    builder.PrependInt32Slot(3, slotId, 0)
+    builder.PrependInt32Slot(5, slotId, 0)
 
 def clz_Torappu_MedalPerDataAddPreMedalIdList(builder, preMedalIdList):
-    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(preMedalIdList), 0)
+    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(preMedalIdList), 0)
 
 def clz_Torappu_MedalPerDataStartPreMedalIdListVector(builder, numElems):
     return builder.StartVector(4, numElems, 4)
 
 def clz_Torappu_MedalPerDataAddRarity(builder, rarity):
-    builder.PrependInt32Slot(5, rarity, 0)
+    builder.PrependInt32Slot(7, rarity, 0)
 
 def clz_Torappu_MedalPerDataAddTemplate(builder, template):
-    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(template), 0)
+    builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(template), 0)
 
 def clz_Torappu_MedalPerDataAddUnlockParam(builder, unlockParam):
-    builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(unlockParam), 0)
+    builder.PrependUOffsetTRelativeSlot(9, flatbuffers.number_types.UOffsetTFlags.py_type(unlockParam), 0)
 
 def clz_Torappu_MedalPerDataStartUnlockParamVector(builder, numElems):
     return builder.StartVector(4, numElems, 4)
 
 def clz_Torappu_MedalPerDataAddGetMethod(builder, getMethod):
-    builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(getMethod), 0)
+    builder.PrependUOffsetTRelativeSlot(10, flatbuffers.number_types.UOffsetTFlags.py_type(getMethod), 0)
 
 def clz_Torappu_MedalPerDataAddDescription(builder, description):
-    builder.PrependUOffsetTRelativeSlot(9, flatbuffers.number_types.UOffsetTFlags.py_type(description), 0)
+    builder.PrependUOffsetTRelativeSlot(11, flatbuffers.number_types.UOffsetTFlags.py_type(description), 0)
 
 def clz_Torappu_MedalPerDataAddAdvancedMedal(builder, advancedMedal):
-    builder.PrependUOffsetTRelativeSlot(10, flatbuffers.number_types.UOffsetTFlags.py_type(advancedMedal), 0)
+    builder.PrependUOffsetTRelativeSlot(12, flatbuffers.number_types.UOffsetTFlags.py_type(advancedMedal), 0)
 
 def clz_Torappu_MedalPerDataAddOriginMedal(builder, originMedal):
-    builder.PrependUOffsetTRelativeSlot(11, flatbuffers.number_types.UOffsetTFlags.py_type(originMedal), 0)
+    builder.PrependUOffsetTRelativeSlot(13, flatbuffers.number_types.UOffsetTFlags.py_type(originMedal), 0)
 
 def clz_Torappu_MedalPerDataAddDisplayTime(builder, displayTime):
-    builder.PrependInt64Slot(12, displayTime, 0)
+    builder.PrependInt64Slot(14, displayTime, 0)
 
 def clz_Torappu_MedalPerDataAddExpireTimes(builder, expireTimes):
-    builder.PrependUOffsetTRelativeSlot(13, flatbuffers.number_types.UOffsetTFlags.py_type(expireTimes), 0)
+    builder.PrependUOffsetTRelativeSlot(15, flatbuffers.number_types.UOffsetTFlags.py_type(expireTimes), 0)
 
 def clz_Torappu_MedalPerDataStartExpireTimesVector(builder, numElems):
     return builder.StartVector(4, numElems, 4)
 
 def clz_Torappu_MedalPerDataAddMedalRewardGroup(builder, medalRewardGroup):
-    builder.PrependUOffsetTRelativeSlot(14, flatbuffers.number_types.UOffsetTFlags.py_type(medalRewardGroup), 0)
+    builder.PrependUOffsetTRelativeSlot(16, flatbuffers.number_types.UOffsetTFlags.py_type(medalRewardGroup), 0)
 
 def clz_Torappu_MedalPerDataStartMedalRewardGroupVector(builder, numElems):
     return builder.StartVector(4, numElems, 4)
 
 def clz_Torappu_MedalPerDataAddIsHidden(builder, isHidden):
-    builder.PrependBoolSlot(15, isHidden, 0)
+    builder.PrependBoolSlot(17, isHidden, 0)
 
 def clz_Torappu_MedalPerDataEnd(builder):
+    return builder.EndObject()
+
+
+
+class clz_Torappu_MedalSubTypeData(object):
+    __slots__ = ['_tab']
+
+    @classmethod
+    def GetRootAs(cls, buf, offset=0):
+        n = flatbuffers.encode.Get(flatbuffers.packer.uoffset, buf, offset)
+        x = clz_Torappu_MedalSubTypeData()
+        x.Init(buf, n + offset)
+        return x
+
+    @classmethod
+    def GetRootAsclz_Torappu_MedalSubTypeData(cls, buf, offset=0):
+        """This method is deprecated. Please switch to GetRootAs."""
+        return cls.GetRootAs(buf, offset)
+    # clz_Torappu_MedalSubTypeData
+    def Init(self, buf, pos):
+        self._tab = flatbuffers.table.Table(buf, pos)
+
+    # clz_Torappu_MedalSubTypeData
+    def MedalSubType(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
+    # clz_Torappu_MedalSubTypeData
+    def SortId(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+        return 0
+
+    # clz_Torappu_MedalSubTypeData
+    def MedalSubTypeName(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
+    # clz_Torappu_MedalSubTypeData
+    def MedalParentType(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
+    # clz_Torappu_MedalSubTypeData
+    def MedalIds(self, j):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
+        if o != 0:
+            a = self._tab.Vector(o)
+            return self._tab.String(a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+        return ""
+
+    # clz_Torappu_MedalSubTypeData
+    def MedalIdsLength(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
+        if o != 0:
+            return self._tab.VectorLen(o)
+        return 0
+
+    # clz_Torappu_MedalSubTypeData
+    def MedalIdsIsNone(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
+        return o == 0
+
+def clz_Torappu_MedalSubTypeDataStart(builder):
+    builder.StartObject(5)
+
+def clz_Torappu_MedalSubTypeDataAddMedalSubType(builder, medalSubType):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(medalSubType), 0)
+
+def clz_Torappu_MedalSubTypeDataAddSortId(builder, sortId):
+    builder.PrependInt32Slot(1, sortId, 0)
+
+def clz_Torappu_MedalSubTypeDataAddMedalSubTypeName(builder, medalSubTypeName):
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(medalSubTypeName), 0)
+
+def clz_Torappu_MedalSubTypeDataAddMedalParentType(builder, medalParentType):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(medalParentType), 0)
+
+def clz_Torappu_MedalSubTypeDataAddMedalIds(builder, medalIds):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(medalIds), 0)
+
+def clz_Torappu_MedalSubTypeDataStartMedalIdsVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def clz_Torappu_MedalSubTypeDataEnd(builder):
     return builder.EndObject()
 
 
@@ -609,8 +730,15 @@ class clz_Torappu_MedalGroupData(object):
         return None
 
     # clz_Torappu_MedalGroupData
-    def MedalId(self, j):
+    def GroupType(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+        return 0
+
+    # clz_Torappu_MedalGroupData
+    def MedalId(self, j):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             a = self._tab.Vector(o)
             return self._tab.String(a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
@@ -618,40 +746,40 @@ class clz_Torappu_MedalGroupData(object):
 
     # clz_Torappu_MedalGroupData
     def MedalIdLength(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             return self._tab.VectorLen(o)
         return 0
 
     # clz_Torappu_MedalGroupData
     def MedalIdIsNone(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         return o == 0
 
     # clz_Torappu_MedalGroupData
     def SortId(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
     # clz_Torappu_MedalGroupData
     def GroupBackColor(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             return self._tab.String(o + self._tab.Pos)
         return None
 
     # clz_Torappu_MedalGroupData
     def GroupGetTime(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # clz_Torappu_MedalGroupData
     def SharedExpireTimes(self, j):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
             x = self._tab.Vector(o)
             x += flatbuffers.number_types.UOffsetTFlags.py_type(j) * 4
@@ -663,18 +791,38 @@ class clz_Torappu_MedalGroupData(object):
 
     # clz_Torappu_MedalGroupData
     def SharedExpireTimesLength(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
             return self._tab.VectorLen(o)
         return 0
 
     # clz_Torappu_MedalGroupData
     def SharedExpireTimesIsNone(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
+        return o == 0
+
+    # clz_Torappu_MedalGroupData
+    def LinkedActIds(self, j):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
+        if o != 0:
+            a = self._tab.Vector(o)
+            return self._tab.String(a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+        return ""
+
+    # clz_Torappu_MedalGroupData
+    def LinkedActIdsLength(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
+        if o != 0:
+            return self._tab.VectorLen(o)
+        return 0
+
+    # clz_Torappu_MedalGroupData
+    def LinkedActIdsIsNone(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         return o == 0
 
 def clz_Torappu_MedalGroupDataStart(builder):
-    builder.StartObject(8)
+    builder.StartObject(10)
 
 def clz_Torappu_MedalGroupDataAddGroupId(builder, groupId):
     builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(groupId), 0)
@@ -685,25 +833,34 @@ def clz_Torappu_MedalGroupDataAddGroupName(builder, groupName):
 def clz_Torappu_MedalGroupDataAddGroupDesc(builder, groupDesc):
     builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(groupDesc), 0)
 
+def clz_Torappu_MedalGroupDataAddGroupType(builder, groupType):
+    builder.PrependInt32Slot(3, groupType, 0)
+
 def clz_Torappu_MedalGroupDataAddMedalId(builder, medalId):
-    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(medalId), 0)
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(medalId), 0)
 
 def clz_Torappu_MedalGroupDataStartMedalIdVector(builder, numElems):
     return builder.StartVector(4, numElems, 4)
 
 def clz_Torappu_MedalGroupDataAddSortId(builder, sortId):
-    builder.PrependInt32Slot(4, sortId, 0)
+    builder.PrependInt32Slot(5, sortId, 0)
 
 def clz_Torappu_MedalGroupDataAddGroupBackColor(builder, groupBackColor):
-    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(groupBackColor), 0)
+    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(groupBackColor), 0)
 
 def clz_Torappu_MedalGroupDataAddGroupGetTime(builder, groupGetTime):
-    builder.PrependInt64Slot(6, groupGetTime, 0)
+    builder.PrependInt64Slot(7, groupGetTime, 0)
 
 def clz_Torappu_MedalGroupDataAddSharedExpireTimes(builder, sharedExpireTimes):
-    builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(sharedExpireTimes), 0)
+    builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(sharedExpireTimes), 0)
 
 def clz_Torappu_MedalGroupDataStartSharedExpireTimesVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def clz_Torappu_MedalGroupDataAddLinkedActIds(builder, linkedActIds):
+    builder.PrependUOffsetTRelativeSlot(9, flatbuffers.number_types.UOffsetTFlags.py_type(linkedActIds), 0)
+
+def clz_Torappu_MedalGroupDataStartLinkedActIdsVector(builder, numElems):
     return builder.StartVector(4, numElems, 4)
 
 def clz_Torappu_MedalGroupDataEnd(builder):
@@ -751,8 +908,32 @@ class clz_Torappu_MedalTypeData(object):
         return None
 
     # clz_Torappu_MedalTypeData
-    def GroupData(self, j):
+    def SubTypeDatas(self, j):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
+        if o != 0:
+            x = self._tab.Vector(o)
+            x += flatbuffers.number_types.UOffsetTFlags.py_type(j) * 4
+            x = self._tab.Indirect(x)
+            obj = clz_Torappu_MedalSubTypeData()
+            obj.Init(self._tab.Bytes, x)
+            return obj
+        return None
+
+    # clz_Torappu_MedalTypeData
+    def SubTypeDatasLength(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
+        if o != 0:
+            return self._tab.VectorLen(o)
+        return 0
+
+    # clz_Torappu_MedalTypeData
+    def SubTypeDatasIsNone(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
+        return o == 0
+
+    # clz_Torappu_MedalTypeData
+    def GroupData(self, j):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             x = self._tab.Vector(o)
             x += flatbuffers.number_types.UOffsetTFlags.py_type(j) * 4
@@ -764,18 +945,18 @@ class clz_Torappu_MedalTypeData(object):
 
     # clz_Torappu_MedalTypeData
     def GroupDataLength(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             return self._tab.VectorLen(o)
         return 0
 
     # clz_Torappu_MedalTypeData
     def GroupDataIsNone(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         return o == 0
 
 def clz_Torappu_MedalTypeDataStart(builder):
-    builder.StartObject(4)
+    builder.StartObject(5)
 
 def clz_Torappu_MedalTypeDataAddMedalGroupId(builder, medalGroupId):
     builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(medalGroupId), 0)
@@ -786,8 +967,14 @@ def clz_Torappu_MedalTypeDataAddSortId(builder, sortId):
 def clz_Torappu_MedalTypeDataAddMedalName(builder, medalName):
     builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(medalName), 0)
 
+def clz_Torappu_MedalTypeDataAddSubTypeDatas(builder, subTypeDatas):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(subTypeDatas), 0)
+
+def clz_Torappu_MedalTypeDataStartSubTypeDatasVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
 def clz_Torappu_MedalTypeDataAddGroupData(builder, groupData):
-    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(groupData), 0)
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(groupData), 0)
 
 def clz_Torappu_MedalTypeDataStartGroupDataVector(builder, numElems):
     return builder.StartVector(4, numElems, 4)
@@ -842,6 +1029,258 @@ def dict__string__clz_Torappu_MedalTypeDataAddValue(builder, value):
     builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(value), 0)
 
 def dict__string__clz_Torappu_MedalTypeDataEnd(builder):
+    return builder.EndObject()
+
+
+
+class clz_Torappu_MedalLinkData(object):
+    __slots__ = ['_tab']
+
+    @classmethod
+    def GetRootAs(cls, buf, offset=0):
+        n = flatbuffers.encode.Get(flatbuffers.packer.uoffset, buf, offset)
+        x = clz_Torappu_MedalLinkData()
+        x.Init(buf, n + offset)
+        return x
+
+    @classmethod
+    def GetRootAsclz_Torappu_MedalLinkData(cls, buf, offset=0):
+        """This method is deprecated. Please switch to GetRootAs."""
+        return cls.GetRootAs(buf, offset)
+    # clz_Torappu_MedalLinkData
+    def Init(self, buf, pos):
+        self._tab = flatbuffers.table.Table(buf, pos)
+
+    # clz_Torappu_MedalLinkData
+    def LinkId(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
+    # clz_Torappu_MedalLinkData
+    def MedalIds(self, j):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
+        if o != 0:
+            a = self._tab.Vector(o)
+            return self._tab.String(a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+        return ""
+
+    # clz_Torappu_MedalLinkData
+    def MedalIdsLength(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
+        if o != 0:
+            return self._tab.VectorLen(o)
+        return 0
+
+    # clz_Torappu_MedalLinkData
+    def MedalIdsIsNone(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
+        return o == 0
+
+def clz_Torappu_MedalLinkDataStart(builder):
+    builder.StartObject(2)
+
+def clz_Torappu_MedalLinkDataAddLinkId(builder, linkId):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(linkId), 0)
+
+def clz_Torappu_MedalLinkDataAddMedalIds(builder, medalIds):
+    builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(medalIds), 0)
+
+def clz_Torappu_MedalLinkDataStartMedalIdsVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def clz_Torappu_MedalLinkDataEnd(builder):
+    return builder.EndObject()
+
+
+
+class dict__string__clz_Torappu_MedalLinkData(object):
+    __slots__ = ['_tab']
+
+    @classmethod
+    def GetRootAs(cls, buf, offset=0):
+        n = flatbuffers.encode.Get(flatbuffers.packer.uoffset, buf, offset)
+        x = dict__string__clz_Torappu_MedalLinkData()
+        x.Init(buf, n + offset)
+        return x
+
+    @classmethod
+    def GetRootAsdict__string__clz_Torappu_MedalLinkData(cls, buf, offset=0):
+        """This method is deprecated. Please switch to GetRootAs."""
+        return cls.GetRootAs(buf, offset)
+    # dict__string__clz_Torappu_MedalLinkData
+    def Init(self, buf, pos):
+        self._tab = flatbuffers.table.Table(buf, pos)
+
+    # dict__string__clz_Torappu_MedalLinkData
+    def Key(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
+    # dict__string__clz_Torappu_MedalLinkData
+    def Value(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
+        if o != 0:
+            x = self._tab.Indirect(o + self._tab.Pos)
+            obj = clz_Torappu_MedalLinkData()
+            obj.Init(self._tab.Bytes, x)
+            return obj
+        return None
+
+def dict__string__clz_Torappu_MedalLinkDataStart(builder):
+    builder.StartObject(2)
+
+def dict__string__clz_Torappu_MedalLinkDataAddKey(builder, key):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(key), 0)
+
+def dict__string__clz_Torappu_MedalLinkDataAddValue(builder, value):
+    builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(value), 0)
+
+def dict__string__clz_Torappu_MedalLinkDataEnd(builder):
+    return builder.EndObject()
+
+
+
+class clz_Torappu_MedalGroupTypeData(object):
+    __slots__ = ['_tab']
+
+    @classmethod
+    def GetRootAs(cls, buf, offset=0):
+        n = flatbuffers.encode.Get(flatbuffers.packer.uoffset, buf, offset)
+        x = clz_Torappu_MedalGroupTypeData()
+        x.Init(buf, n + offset)
+        return x
+
+    @classmethod
+    def GetRootAsclz_Torappu_MedalGroupTypeData(cls, buf, offset=0):
+        """This method is deprecated. Please switch to GetRootAs."""
+        return cls.GetRootAs(buf, offset)
+    # clz_Torappu_MedalGroupTypeData
+    def Init(self, buf, pos):
+        self._tab = flatbuffers.table.Table(buf, pos)
+
+    # clz_Torappu_MedalGroupTypeData
+    def GroupType(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+        return 0
+
+    # clz_Torappu_MedalGroupTypeData
+    def GroupTypeName(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
+    # clz_Torappu_MedalGroupTypeData
+    def SortId(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+        return 0
+
+def clz_Torappu_MedalGroupTypeDataStart(builder):
+    builder.StartObject(3)
+
+def clz_Torappu_MedalGroupTypeDataAddGroupType(builder, groupType):
+    builder.PrependInt32Slot(0, groupType, 0)
+
+def clz_Torappu_MedalGroupTypeDataAddGroupTypeName(builder, groupTypeName):
+    builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(groupTypeName), 0)
+
+def clz_Torappu_MedalGroupTypeDataAddSortId(builder, sortId):
+    builder.PrependInt32Slot(2, sortId, 0)
+
+def clz_Torappu_MedalGroupTypeDataEnd(builder):
+    return builder.EndObject()
+
+
+
+class dict__int__clz_Torappu_MedalGroupTypeData(object):
+    __slots__ = ['_tab']
+
+    @classmethod
+    def GetRootAs(cls, buf, offset=0):
+        n = flatbuffers.encode.Get(flatbuffers.packer.uoffset, buf, offset)
+        x = dict__int__clz_Torappu_MedalGroupTypeData()
+        x.Init(buf, n + offset)
+        return x
+
+    @classmethod
+    def GetRootAsdict__int__clz_Torappu_MedalGroupTypeData(cls, buf, offset=0):
+        """This method is deprecated. Please switch to GetRootAs."""
+        return cls.GetRootAs(buf, offset)
+    # dict__int__clz_Torappu_MedalGroupTypeData
+    def Init(self, buf, pos):
+        self._tab = flatbuffers.table.Table(buf, pos)
+
+    # dict__int__clz_Torappu_MedalGroupTypeData
+    def Key(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+        return 0
+
+    # dict__int__clz_Torappu_MedalGroupTypeData
+    def Value(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
+        if o != 0:
+            x = self._tab.Indirect(o + self._tab.Pos)
+            obj = clz_Torappu_MedalGroupTypeData()
+            obj.Init(self._tab.Bytes, x)
+            return obj
+        return None
+
+def dict__int__clz_Torappu_MedalGroupTypeDataStart(builder):
+    builder.StartObject(2)
+
+def dict__int__clz_Torappu_MedalGroupTypeDataAddKey(builder, key):
+    builder.PrependInt32Slot(0, key, 0)
+
+def dict__int__clz_Torappu_MedalGroupTypeDataAddValue(builder, value):
+    builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(value), 0)
+
+def dict__int__clz_Torappu_MedalGroupTypeDataEnd(builder):
+    return builder.EndObject()
+
+
+
+class clz_Torappu_MedalConstData(object):
+    __slots__ = ['_tab']
+
+    @classmethod
+    def GetRootAs(cls, buf, offset=0):
+        n = flatbuffers.encode.Get(flatbuffers.packer.uoffset, buf, offset)
+        x = clz_Torappu_MedalConstData()
+        x.Init(buf, n + offset)
+        return x
+
+    @classmethod
+    def GetRootAsclz_Torappu_MedalConstData(cls, buf, offset=0):
+        """This method is deprecated. Please switch to GetRootAs."""
+        return cls.GetRootAs(buf, offset)
+    # clz_Torappu_MedalConstData
+    def Init(self, buf, pos):
+        self._tab = flatbuffers.table.Table(buf, pos)
+
+    # clz_Torappu_MedalConstData
+    def MedalRemakeCountDownTime(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+        return 0
+
+def clz_Torappu_MedalConstDataStart(builder):
+    builder.StartObject(1)
+
+def clz_Torappu_MedalConstDataAddMedalRemakeCountDownTime(builder, medalRemakeCountDownTime):
+    builder.PrependInt32Slot(0, medalRemakeCountDownTime, 0)
+
+def clz_Torappu_MedalConstDataEnd(builder):
     return builder.EndObject()
 
 
@@ -912,8 +1351,66 @@ class clz_Torappu_MedalData(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         return o == 0
 
+    # clz_Torappu_MedalData
+    def MedalLinkData(self, j):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
+        if o != 0:
+            x = self._tab.Vector(o)
+            x += flatbuffers.number_types.UOffsetTFlags.py_type(j) * 4
+            x = self._tab.Indirect(x)
+            obj = dict__string__clz_Torappu_MedalLinkData()
+            obj.Init(self._tab.Bytes, x)
+            return obj
+        return None
+
+    # clz_Torappu_MedalData
+    def MedalLinkDataLength(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
+        if o != 0:
+            return self._tab.VectorLen(o)
+        return 0
+
+    # clz_Torappu_MedalData
+    def MedalLinkDataIsNone(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
+        return o == 0
+
+    # clz_Torappu_MedalData
+    def MedalGroupTypeData(self, j):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
+        if o != 0:
+            x = self._tab.Vector(o)
+            x += flatbuffers.number_types.UOffsetTFlags.py_type(j) * 4
+            x = self._tab.Indirect(x)
+            obj = dict__int__clz_Torappu_MedalGroupTypeData()
+            obj.Init(self._tab.Bytes, x)
+            return obj
+        return None
+
+    # clz_Torappu_MedalData
+    def MedalGroupTypeDataLength(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
+        if o != 0:
+            return self._tab.VectorLen(o)
+        return 0
+
+    # clz_Torappu_MedalData
+    def MedalGroupTypeDataIsNone(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
+        return o == 0
+
+    # clz_Torappu_MedalData
+    def ConstData(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
+        if o != 0:
+            x = self._tab.Indirect(o + self._tab.Pos)
+            obj = clz_Torappu_MedalConstData()
+            obj.Init(self._tab.Bytes, x)
+            return obj
+        return None
+
 def clz_Torappu_MedalDataStart(builder):
-    builder.StartObject(2)
+    builder.StartObject(5)
 
 def clz_Torappu_MedalDataAddMedalList(builder, medalList):
     builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(medalList), 0)
@@ -926,6 +1423,21 @@ def clz_Torappu_MedalDataAddMedalTypeData(builder, medalTypeData):
 
 def clz_Torappu_MedalDataStartMedalTypeDataVector(builder, numElems):
     return builder.StartVector(4, numElems, 4)
+
+def clz_Torappu_MedalDataAddMedalLinkData(builder, medalLinkData):
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(medalLinkData), 0)
+
+def clz_Torappu_MedalDataStartMedalLinkDataVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def clz_Torappu_MedalDataAddMedalGroupTypeData(builder, medalGroupTypeData):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(medalGroupTypeData), 0)
+
+def clz_Torappu_MedalDataStartMedalGroupTypeDataVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def clz_Torappu_MedalDataAddConstData(builder, constData):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(constData), 0)
 
 def clz_Torappu_MedalDataEnd(builder):
     return builder.EndObject()

@@ -66105,14 +66105,21 @@ class clz_Torappu_AutoChessData_AutoChessBandData(object):
         return None
 
     # clz_Torappu_AutoChessData_AutoChessBandData
-    def UnlockDesc(self):
+    def ConditionType(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
             return self._tab.String(o + self._tab.Pos)
         return None
 
+    # clz_Torappu_AutoChessData_AutoChessBandData
+    def UnlockDesc(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
 def clz_Torappu_AutoChessData_AutoChessBandDataStart(builder):
-    builder.StartObject(4)
+    builder.StartObject(5)
 
 def clz_Torappu_AutoChessData_AutoChessBandDataAddBandId(builder, bandId):
     builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(bandId), 0)
@@ -66123,8 +66130,11 @@ def clz_Torappu_AutoChessData_AutoChessBandDataAddBandName(builder, bandName):
 def clz_Torappu_AutoChessData_AutoChessBandDataAddBandIconId(builder, bandIconId):
     builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(bandIconId), 0)
 
+def clz_Torappu_AutoChessData_AutoChessBandDataAddConditionType(builder, conditionType):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(conditionType), 0)
+
 def clz_Torappu_AutoChessData_AutoChessBandDataAddUnlockDesc(builder, unlockDesc):
-    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(unlockDesc), 0)
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(unlockDesc), 0)
 
 def clz_Torappu_AutoChessData_AutoChessBandDataEnd(builder):
     return builder.EndObject()

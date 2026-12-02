@@ -1764,29 +1764,36 @@ class clz_Torappu_GameDataConsts(object):
         return None
 
     # clz_Torappu_GameDataConsts
-    def DefaultMinMultipleBattleTimes(self):
+    def CommunicationChannelBusType(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(224))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
-        return 0
+            return self._tab.String(o + self._tab.Pos)
+        return None
 
     # clz_Torappu_GameDataConsts
-    def DefaultMaxMultipleBattleTimes(self):
+    def DefaultMinMultipleBattleTimes(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(226))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
     # clz_Torappu_GameDataConsts
-    def MultipleActionOpen(self):
+    def DefaultMaxMultipleBattleTimes(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(228))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+        return 0
+
+    # clz_Torappu_GameDataConsts
+    def MultipleActionOpen(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(230))
         if o != 0:
             return bool(self._tab.Get(flatbuffers.number_types.BoolFlags, o + self._tab.Pos))
         return False
 
     # clz_Torappu_GameDataConsts
     def SubProfessionDamageTypePairs(self, j):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(230))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(232))
         if o != 0:
             x = self._tab.Vector(o)
             x += flatbuffers.number_types.UOffsetTFlags.py_type(j) * 4
@@ -1798,19 +1805,19 @@ class clz_Torappu_GameDataConsts(object):
 
     # clz_Torappu_GameDataConsts
     def SubProfessionDamageTypePairsLength(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(230))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(232))
         if o != 0:
             return self._tab.VectorLen(o)
         return 0
 
     # clz_Torappu_GameDataConsts
     def SubProfessionDamageTypePairsIsNone(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(230))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(232))
         return o == 0
 
     # clz_Torappu_GameDataConsts
     def ClassicProtectChar(self, j):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(232))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(234))
         if o != 0:
             a = self._tab.Vector(o)
             return self._tab.String(a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
@@ -1818,19 +1825,19 @@ class clz_Torappu_GameDataConsts(object):
 
     # clz_Torappu_GameDataConsts
     def ClassicProtectCharLength(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(232))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(234))
         if o != 0:
             return self._tab.VectorLen(o)
         return 0
 
     # clz_Torappu_GameDataConsts
     def ClassicProtectCharIsNone(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(232))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(234))
         return o == 0
 
     # clz_Torappu_GameDataConsts
     def FeverGameData(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(234))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(236))
         if o != 0:
             x = self._tab.Indirect(o + self._tab.Pos)
             obj = clz_Torappu_GameDataConsts_FeverGameData()
@@ -1840,63 +1847,63 @@ class clz_Torappu_GameDataConsts(object):
 
     # clz_Torappu_GameDataConsts
     def BirthdaySettingDesc(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(236))
-        if o != 0:
-            return self._tab.String(o + self._tab.Pos)
-        return None
-
-    # clz_Torappu_GameDataConsts
-    def BirthdaySettingConfirmDesc(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(238))
         if o != 0:
             return self._tab.String(o + self._tab.Pos)
         return None
 
     # clz_Torappu_GameDataConsts
-    def BirthdaySettingLeapConfirmDesc(self):
+    def BirthdaySettingConfirmDesc(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(240))
         if o != 0:
             return self._tab.String(o + self._tab.Pos)
         return None
 
     # clz_Torappu_GameDataConsts
-    def LeapBirthdayRewardMonth(self):
+    def BirthdaySettingLeapConfirmDesc(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(242))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
-        return 0
+            return self._tab.String(o + self._tab.Pos)
+        return None
 
     # clz_Torappu_GameDataConsts
-    def LeapBirthdayRewardDay(self):
+    def LeapBirthdayRewardMonth(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(244))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
     # clz_Torappu_GameDataConsts
-    def BirthdaySettingShowStageId(self):
+    def LeapBirthdayRewardDay(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(246))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+        return 0
+
+    # clz_Torappu_GameDataConsts
+    def BirthdaySettingShowStageId(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(248))
         if o != 0:
             return self._tab.String(o + self._tab.Pos)
         return None
 
     # clz_Torappu_GameDataConsts
     def IsBirthdayFuncEnabled(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(248))
-        if o != 0:
-            return bool(self._tab.Get(flatbuffers.number_types.BoolFlags, o + self._tab.Pos))
-        return False
-
-    # clz_Torappu_GameDataConsts
-    def IsSoCharEnabled(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(250))
         if o != 0:
             return bool(self._tab.Get(flatbuffers.number_types.BoolFlags, o + self._tab.Pos))
         return False
 
     # clz_Torappu_GameDataConsts
-    def AvgReaderModeDefaultSetting(self):
+    def IsSoCharEnabled(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(252))
+        if o != 0:
+            return bool(self._tab.Get(flatbuffers.number_types.BoolFlags, o + self._tab.Pos))
+        return False
+
+    # clz_Torappu_GameDataConsts
+    def AvgReaderModeDefaultSetting(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(254))
         if o != 0:
             x = self._tab.Indirect(o + self._tab.Pos)
             obj = clz_Torappu_GameDataConsts_AVGReaderModeDefaultSetting()
@@ -1906,20 +1913,34 @@ class clz_Torappu_GameDataConsts(object):
 
     # clz_Torappu_GameDataConsts
     def FriendAddUidLimit(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(254))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(256))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
     # clz_Torappu_GameDataConsts
     def FriendUrlFormat(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(256))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(258))
         if o != 0:
             return self._tab.String(o + self._tab.Pos)
         return None
 
+    # clz_Torappu_GameDataConsts
+    def FriendNameCardShowMedalGroupCountLimit(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(260))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+        return 0
+
+    # clz_Torappu_GameDataConsts
+    def MedalRemakeRedPointTs(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(262))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
+        return 0
+
 def clz_Torappu_GameDataConstsStart(builder):
-    builder.StartObject(127)
+    builder.StartObject(130)
 
 def clz_Torappu_GameDataConstsAddMaxPlayerLevel(builder, maxPlayerLevel):
     builder.PrependInt32Slot(0, maxPlayerLevel, 0)
@@ -2311,62 +2332,71 @@ def clz_Torappu_GameDataConstsAddVideoPlayerWebBusType(builder, videoPlayerWebBu
 def clz_Torappu_GameDataConstsAddGachaLogBusType(builder, gachaLogBusType):
     builder.PrependUOffsetTRelativeSlot(109, flatbuffers.number_types.UOffsetTFlags.py_type(gachaLogBusType), 0)
 
+def clz_Torappu_GameDataConstsAddCommunicationChannelBusType(builder, communicationChannelBusType):
+    builder.PrependUOffsetTRelativeSlot(110, flatbuffers.number_types.UOffsetTFlags.py_type(communicationChannelBusType), 0)
+
 def clz_Torappu_GameDataConstsAddDefaultMinMultipleBattleTimes(builder, defaultMinMultipleBattleTimes):
-    builder.PrependInt32Slot(110, defaultMinMultipleBattleTimes, 0)
+    builder.PrependInt32Slot(111, defaultMinMultipleBattleTimes, 0)
 
 def clz_Torappu_GameDataConstsAddDefaultMaxMultipleBattleTimes(builder, defaultMaxMultipleBattleTimes):
-    builder.PrependInt32Slot(111, defaultMaxMultipleBattleTimes, 0)
+    builder.PrependInt32Slot(112, defaultMaxMultipleBattleTimes, 0)
 
 def clz_Torappu_GameDataConstsAddMultipleActionOpen(builder, multipleActionOpen):
-    builder.PrependBoolSlot(112, multipleActionOpen, 0)
+    builder.PrependBoolSlot(113, multipleActionOpen, 0)
 
 def clz_Torappu_GameDataConstsAddSubProfessionDamageTypePairs(builder, subProfessionDamageTypePairs):
-    builder.PrependUOffsetTRelativeSlot(113, flatbuffers.number_types.UOffsetTFlags.py_type(subProfessionDamageTypePairs), 0)
+    builder.PrependUOffsetTRelativeSlot(114, flatbuffers.number_types.UOffsetTFlags.py_type(subProfessionDamageTypePairs), 0)
 
 def clz_Torappu_GameDataConstsStartSubProfessionDamageTypePairsVector(builder, numElems):
     return builder.StartVector(4, numElems, 4)
 
 def clz_Torappu_GameDataConstsAddClassicProtectChar(builder, classicProtectChar):
-    builder.PrependUOffsetTRelativeSlot(114, flatbuffers.number_types.UOffsetTFlags.py_type(classicProtectChar), 0)
+    builder.PrependUOffsetTRelativeSlot(115, flatbuffers.number_types.UOffsetTFlags.py_type(classicProtectChar), 0)
 
 def clz_Torappu_GameDataConstsStartClassicProtectCharVector(builder, numElems):
     return builder.StartVector(4, numElems, 4)
 
 def clz_Torappu_GameDataConstsAddFeverGameData(builder, feverGameData):
-    builder.PrependUOffsetTRelativeSlot(115, flatbuffers.number_types.UOffsetTFlags.py_type(feverGameData), 0)
+    builder.PrependUOffsetTRelativeSlot(116, flatbuffers.number_types.UOffsetTFlags.py_type(feverGameData), 0)
 
 def clz_Torappu_GameDataConstsAddBirthdaySettingDesc(builder, birthdaySettingDesc):
-    builder.PrependUOffsetTRelativeSlot(116, flatbuffers.number_types.UOffsetTFlags.py_type(birthdaySettingDesc), 0)
+    builder.PrependUOffsetTRelativeSlot(117, flatbuffers.number_types.UOffsetTFlags.py_type(birthdaySettingDesc), 0)
 
 def clz_Torappu_GameDataConstsAddBirthdaySettingConfirmDesc(builder, birthdaySettingConfirmDesc):
-    builder.PrependUOffsetTRelativeSlot(117, flatbuffers.number_types.UOffsetTFlags.py_type(birthdaySettingConfirmDesc), 0)
+    builder.PrependUOffsetTRelativeSlot(118, flatbuffers.number_types.UOffsetTFlags.py_type(birthdaySettingConfirmDesc), 0)
 
 def clz_Torappu_GameDataConstsAddBirthdaySettingLeapConfirmDesc(builder, birthdaySettingLeapConfirmDesc):
-    builder.PrependUOffsetTRelativeSlot(118, flatbuffers.number_types.UOffsetTFlags.py_type(birthdaySettingLeapConfirmDesc), 0)
+    builder.PrependUOffsetTRelativeSlot(119, flatbuffers.number_types.UOffsetTFlags.py_type(birthdaySettingLeapConfirmDesc), 0)
 
 def clz_Torappu_GameDataConstsAddLeapBirthdayRewardMonth(builder, leapBirthdayRewardMonth):
-    builder.PrependInt32Slot(119, leapBirthdayRewardMonth, 0)
+    builder.PrependInt32Slot(120, leapBirthdayRewardMonth, 0)
 
 def clz_Torappu_GameDataConstsAddLeapBirthdayRewardDay(builder, leapBirthdayRewardDay):
-    builder.PrependInt32Slot(120, leapBirthdayRewardDay, 0)
+    builder.PrependInt32Slot(121, leapBirthdayRewardDay, 0)
 
 def clz_Torappu_GameDataConstsAddBirthdaySettingShowStageId(builder, birthdaySettingShowStageId):
-    builder.PrependUOffsetTRelativeSlot(121, flatbuffers.number_types.UOffsetTFlags.py_type(birthdaySettingShowStageId), 0)
+    builder.PrependUOffsetTRelativeSlot(122, flatbuffers.number_types.UOffsetTFlags.py_type(birthdaySettingShowStageId), 0)
 
 def clz_Torappu_GameDataConstsAddIsBirthdayFuncEnabled(builder, isBirthdayFuncEnabled):
-    builder.PrependBoolSlot(122, isBirthdayFuncEnabled, 0)
+    builder.PrependBoolSlot(123, isBirthdayFuncEnabled, 0)
 
 def clz_Torappu_GameDataConstsAddIsSoCharEnabled(builder, isSoCharEnabled):
-    builder.PrependBoolSlot(123, isSoCharEnabled, 0)
+    builder.PrependBoolSlot(124, isSoCharEnabled, 0)
 
 def clz_Torappu_GameDataConstsAddAvgReaderModeDefaultSetting(builder, avgReaderModeDefaultSetting):
-    builder.PrependUOffsetTRelativeSlot(124, flatbuffers.number_types.UOffsetTFlags.py_type(avgReaderModeDefaultSetting), 0)
+    builder.PrependUOffsetTRelativeSlot(125, flatbuffers.number_types.UOffsetTFlags.py_type(avgReaderModeDefaultSetting), 0)
 
 def clz_Torappu_GameDataConstsAddFriendAddUidLimit(builder, friendAddUidLimit):
-    builder.PrependInt32Slot(125, friendAddUidLimit, 0)
+    builder.PrependInt32Slot(126, friendAddUidLimit, 0)
 
 def clz_Torappu_GameDataConstsAddFriendUrlFormat(builder, friendUrlFormat):
-    builder.PrependUOffsetTRelativeSlot(126, flatbuffers.number_types.UOffsetTFlags.py_type(friendUrlFormat), 0)
+    builder.PrependUOffsetTRelativeSlot(127, flatbuffers.number_types.UOffsetTFlags.py_type(friendUrlFormat), 0)
+
+def clz_Torappu_GameDataConstsAddFriendNameCardShowMedalGroupCountLimit(builder, friendNameCardShowMedalGroupCountLimit):
+    builder.PrependInt32Slot(128, friendNameCardShowMedalGroupCountLimit, 0)
+
+def clz_Torappu_GameDataConstsAddMedalRemakeRedPointTs(builder, medalRemakeRedPointTs):
+    builder.PrependInt64Slot(129, medalRemakeRedPointTs, 0)
 
 def clz_Torappu_GameDataConstsEnd(builder):
     return builder.EndObject()

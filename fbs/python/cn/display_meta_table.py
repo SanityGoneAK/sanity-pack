@@ -3100,8 +3100,15 @@ class clz_Torappu_NameCardV2Consts(object):
             return self._tab.String(o + self._tab.Pos)
         return None
 
+    # clz_Torappu_NameCardV2Consts
+    def ModuleMedalId(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
 def clz_Torappu_NameCardV2ConstsStart(builder):
-    builder.StartObject(4)
+    builder.StartObject(5)
 
 def clz_Torappu_NameCardV2ConstsAddDefaultNameCardSkinId(builder, defaultNameCardSkinId):
     builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(defaultNameCardSkinId), 0)
@@ -3114,6 +3121,9 @@ def clz_Torappu_NameCardV2ConstsAddRemovableModuleMaxCount(builder, removableMod
 
 def clz_Torappu_NameCardV2ConstsAddApproachHideText(builder, approachHideText):
     builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(approachHideText), 0)
+
+def clz_Torappu_NameCardV2ConstsAddModuleMedalId(builder, moduleMedalId):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(moduleMedalId), 0)
 
 def clz_Torappu_NameCardV2ConstsEnd(builder):
     return builder.EndObject()

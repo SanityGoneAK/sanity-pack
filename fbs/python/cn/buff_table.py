@@ -60,7 +60,8 @@ class enum__Torappu_AbnormalCombo(object):
     SLEEPING = 0
     SHELTERING = 1
     ISOLATE = 2
-    E_NUM = 3
+    NIGHTMARE = 3
+    E_NUM = 4
 
 
 class enum__Torappu_AttributeType(object):
