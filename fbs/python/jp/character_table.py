@@ -210,7 +210,8 @@ class enum__Torappu_AbnormalCombo(object):
     SLEEPING = 0
     SHELTERING = 1
     ISOLATE = 2
-    E_NUM = 3
+    NIGHTMARE = 3
+    E_NUM = 4
 
 
 class enum__Torappu_AttributeType(object):
@@ -806,8 +807,15 @@ class clz_Torappu_AttributesData(object):
             return bool(self._tab.Get(flatbuffers.number_types.BoolFlags, o + self._tab.Pos))
         return False
 
+    # clz_Torappu_AttributesData
+    def IsolateImmune(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(62))
+        if o != 0:
+            return bool(self._tab.Get(flatbuffers.number_types.BoolFlags, o + self._tab.Pos))
+        return False
+
 def clz_Torappu_AttributesDataStart(builder):
-    builder.StartObject(29)
+    builder.StartObject(30)
 
 def clz_Torappu_AttributesDataAddMaxHp(builder, maxHp):
     builder.PrependInt32Slot(0, maxHp, 0)
@@ -895,6 +903,9 @@ def clz_Torappu_AttributesDataAddTeleportImmune(builder, teleportImmune):
 
 def clz_Torappu_AttributesDataAddGroundBoundImmune(builder, groundBoundImmune):
     builder.PrependBoolSlot(28, groundBoundImmune, 0)
+
+def clz_Torappu_AttributesDataAddIsolateImmune(builder, isolateImmune):
+    builder.PrependBoolSlot(29, isolateImmune, 0)
 
 def clz_Torappu_AttributesDataEnd(builder):
     return builder.EndObject()
@@ -2187,8 +2198,15 @@ class clz_Torappu_AttributesDeltaData(object):
             return bool(self._tab.Get(flatbuffers.number_types.BoolFlags, o + self._tab.Pos))
         return False
 
+    # clz_Torappu_AttributesDeltaData
+    def IsolateImmune(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(62))
+        if o != 0:
+            return bool(self._tab.Get(flatbuffers.number_types.BoolFlags, o + self._tab.Pos))
+        return False
+
 def clz_Torappu_AttributesDeltaDataStart(builder):
-    builder.StartObject(29)
+    builder.StartObject(30)
 
 def clz_Torappu_AttributesDeltaDataAddMaxHp(builder, maxHp):
     builder.PrependInt32Slot(0, maxHp, 0)
@@ -2276,6 +2294,9 @@ def clz_Torappu_AttributesDeltaDataAddTeleportImmune(builder, teleportImmune):
 
 def clz_Torappu_AttributesDeltaDataAddGroundBoundImmune(builder, groundBoundImmune):
     builder.PrependBoolSlot(28, groundBoundImmune, 0)
+
+def clz_Torappu_AttributesDeltaDataAddIsolateImmune(builder, isolateImmune):
+    builder.PrependBoolSlot(29, isolateImmune, 0)
 
 def clz_Torappu_AttributesDeltaDataEnd(builder):
     return builder.EndObject()
