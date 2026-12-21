@@ -137,11 +137,16 @@ class DecodeTextAssetsStep(PipelineStep):
                 return
             
             # Handle Lua files
-            if match := re.search(r"(gamedata/.+?)\.lua\.bytes", path_str):
+            if re.search(r"gamedata/.+?\.lua\.bytes", path_str):
                 if self.aes_strategy:
                     result = self.aes_strategy.decode(file_path)
                     if result:
-                        output_path = file_path.parent / (match.group(1) + '.lua')
+                        # Write foo.lua next to foo.lua.bytes. Don't build the
+                        # name from a regex match on the full path: the first
+                        # "gamedata/" can sit in a parent folder name (e.g.
+                        # ".../arknights-gamedata/cn/gamedata/..."), and joining
+                        # that match onto file_path.parent doubled the path.
+                        output_path = file_path.with_suffix('')
                         self._save_result(output_path, result)
                         file_path.unlink()
                 else:
